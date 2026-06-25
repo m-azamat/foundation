@@ -1,51 +1,22 @@
-"use client";
-import { useEffect, useState } from "react";
-import * as XLSX from "xlsx";
-import Button from "../components/Button";
-import Title from "../components/text/Title";
-import { ReportType } from "@/types/ReportType";
+import { UserType } from "@/types/UserType";
+import { cookies } from "next/headers";
+import ReportClient from "../components/ReportClient";
 
-export default function ReportPage() {
-  const [reportData, setReportData] = useState<ReportType | null>(null);
+export default async function ReportPage() {
+  const cookieStore = await cookies();
+  const sessionCookie = cookieStore.get("session")?.value
+  if (!sessionCookie) return <div>Нужна авторизация</div>;
 
-  async function fetchReport() {
-    try {
-      const res = await fetch("/api/reports/finance");
-      const data = await res.json();
-      if (data.success) setReportData(data.data);
-    } catch {
-      alert("Ошибка при загрузке отчета");
-    }
-  }
+  const user: UserType = JSON.parse(sessionCookie)
 
-  useEffect(() => { fetchReport(); }, []);
-
-  function exportToExcel() {
-    const worksheet = XLSX.utils.json_to_sheet([reportData]);
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Финансовый отчет");
-    XLSX.writeFile(workbook, "FinanceReport.xlsx");
-  }
-
-  if (!reportData) return <div>Загрузка...</div>;
-
-  return (
-    <div className="container">
-      <div className="my-8">
-        <Title>Финансовый отчет</Title>
-        <div className="grid grid-cols-3 gap-4 my-6">
-          <div className="p-4 border rounded shadow">
-            <h3>Общая прибыль</h3>
-            <p className="text-2xl font-bold text-green-600">{reportData.totalProfit.toFixed(2)} сом</p>
-          </div>
-          <div className="p-4 border rounded shadow">
-            <h3>Затраты (материалы)</h3>
-            <p className="text-2xl font-bold text-red-600">{reportData.totalCosts.toFixed(2)} сом</p>
-          </div>
-        </div>
-        
-        <Button onClick={exportToExcel}>Скачать Excel</Button>
+  if(user?.role !== "Admin") {
+    return (
+      <div className="p-8">
+        <h1 className="text-2xl font-bold text-red-600">Доступ запрещен</h1>
+        <p>У вас недостаточно прав для просмотра этой страницы.</p>
       </div>
-    </div>
-  );
+    )
+  }
+
+  return <ReportClient />;
 }

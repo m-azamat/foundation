@@ -48,8 +48,8 @@ export default function Production({ products, ingredients }: {
 
   return (
     <div className="bg-white p-4 rounded-lg shadow-lg">
-      <div className="flex justify-between">
-        <div className="flex gap-4">
+      <div className="flex justify-between flex-col gap-3">
+        <div className="flex gap-4 flex-col">
           <select value={selectedProduct} 
             onChange={(e) => setSelectedProduct(e.target.value)}
           >
@@ -69,7 +69,12 @@ export default function Production({ products, ingredients }: {
           />
         </div>
 
-        <Button onClick={handleProduce}>Создать производство</Button>
+        <Button 
+          onClick={handleProduce}
+          className="w-fit mx-auto sm:mx-0"
+        > 
+          Создать производство
+        </Button>
       </div>
     </div>
   )

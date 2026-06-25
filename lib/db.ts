@@ -9,12 +9,21 @@ const config = {
     encrypt: false,
     trustServerCertificate: true
   }
-}
+};
+
+const globalForDb = global as unknown as { pool: sql.ConnectionPool | undefined };
 
 export async function connectDB() {
+  if (globalForDb.pool) {
+    return globalForDb.pool;
+  }
   try {
-    const pool = await new sql.ConnectionPool(config).connect()
+    const pool = await new sql.ConnectionPool(config).connect();
+    
+    globalForDb.pool = pool;
+    
     return pool;
+
   } catch(err) {
     throw err; 
   }

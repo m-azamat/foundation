@@ -41,7 +41,7 @@ export default function ProductionPage() {
   
   return (
     <div className="container">
-      <div className="my-8">
+      <div className="my-16">
         
         <Title className="mb-4">Добавить новый товар</Title>
         <ProductAdd onProductAdded={fetchData} />

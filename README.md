@@ -18,6 +18,8 @@ Foundation — это веб-приложение для управления о
 * Разграничение прав доступа по ролям
 * Защита маршрутов через middleware
 
+ <img width="1834" height="911" alt="{24F3111A-519A-40FB-8CB6-84BF6CC728C9}" src="https://github.com/user-attachments/assets/1deef088-eee2-46e3-94e5-12d768f064eb" />
+
 ### Производство
 
 * Создание продукции
@@ -25,11 +27,15 @@ Foundation — это веб-приложение для управления о
 * Контроль количества готовой продукции
 * Работа с рецептурами
 
+<img width="1834" height="911" alt="{408994EE-D350-4C1B-91DF-8A6345D1B07C}" src="https://github.com/user-attachments/assets/b6c212df-7cc5-43bc-acec-139eb3fef80a" />
+
 ### Закупка сырья
 
 * Добавление закупок
 * История закупок
 * Автоматическое обновление складских остатков
+
+<img width="1834" height="911" alt="{BB750BA2-B857-4D40-B9B7-756E063A88AD}" src="https://github.com/user-attachments/assets/92e2ceb7-4a56-4a25-afeb-a5a658916fea" />
 
 ### Склад
 
@@ -37,11 +43,15 @@ Foundation — это веб-приложение для управления о
 * Просмотр текущих остатков
 * Добавление и удаление материалов
 
+<img width="1834" height="911" alt="{4A7F62C5-6A86-417C-A32B-22AC5AD586FA}" src="https://github.com/user-attachments/assets/1058ccf8-e249-448c-8849-a50998e4ee26" />
+
 ### Продажи
 
 * Продажа готовой продукции
 * История продаж
 * Контроль остатков товаров
+
+<img width="1853" height="911" alt="{1E189826-3A5A-4337-82E1-33C9D0075A17}" src="https://github.com/user-attachments/assets/8d5b993e-d005-49c3-a17b-a164977be452" />
 
 ### Рецептуры
 
@@ -49,16 +59,23 @@ Foundation — это веб-приложение для управления о
 * Привязка ингредиентов к товарам
 * Расчет расхода сырья
 
+<img width="1853" height="911" alt="{84EA4C30-6782-4B34-8C3B-BE65E1EE0F40}" src="https://github.com/user-attachments/assets/c300edf2-4aa1-4c4d-89cd-a9773804cc11" />
+
 ### Бюджет
 
 * Пополнение бюджета
 * Контроль расходов
 * Отслеживание финансового состояния предприятия
 
+<img width="1853" height="911" alt="{088DD61A-8AF1-4C3F-A914-8E8D679C9EE3}" src="https://github.com/user-attachments/assets/ae3c3c5a-5b75-408b-b892-42b955aa95dd" />
+
 ### Отчеты
 
 * Финансовая отчетность
 * Аналитическая информация по работе предприятия
+* Доступно только для Админа
+
+<img width="1853" height="911" alt="{31086667-2603-4412-AE77-51D7E45959F8}" src="https://github.com/user-attachments/assets/a74ae75e-dc62-4ba5-8d8c-6819c36f25b0" />
 
 ---
 

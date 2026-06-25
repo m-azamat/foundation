@@ -46,7 +46,7 @@ export default function MaterialPage() {
 
   return (
     <div className="container">
-      <div className="flex flex-wrap gap-5 justify-center items-baseline my-8">
+      <div className="flex flex-wrap gap-5 justify-center items-baseline my-16">
         <MaterialAdd onUpdate={fetchMaterial} units={units}/>
         <UnitAdd onUpdate={fetchUnits}/>
         <MaterialList materials={materials} onUpdate={fetchMaterial}/>

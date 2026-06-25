@@ -36,8 +36,8 @@ export default function ReceiptPage() {
   }, [])
 
   return (
-    <div className="container mt-8">
-      <div className="flex flex-wrap gap-10 justify-center mt-10">
+    <div className="container">
+      <div className="flex flex-wrap gap-10 justify-center my-16">
         <ReceiptAdd 
           product={product} 
           material={material} 

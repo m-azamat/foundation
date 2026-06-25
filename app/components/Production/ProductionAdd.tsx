@@ -27,14 +27,19 @@ export default function ProductAdd({ onProductAdded }: { onProductAdded: () => v
   }
 
   return (
-    <div className="p-4 bg-white rounded-lg shadow-lg flex justify-between">
+    <div className="p-4 bg-white rounded-lg shadow-lg flex justify-between flex-col gap-3">
       <Input
         type="text"
-        placeholder="Название крема" 
+        placeholder="Название крема"
         value={productName} 
         onChange={(e) => setProductName(e.target.value)}
       />
-      <Button onClick={handleAdd}>Создать продукт</Button>
+      <Button 
+        onClick={handleAdd}
+        className="w-fit mx-auto sm:mx-0"
+      >
+        Создать продукт
+      </Button>
     </div>
   );
 }

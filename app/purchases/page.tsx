@@ -24,7 +24,7 @@ export default function PurchasesPage() {
 
   return (
     <div className="container">
-      <div className="flex justify-center items-start flex-wrap gap-5 my-8">
+      <div className="flex justify-center items-start flex-wrap gap-5 my-16">
         <MaterialPurchases materials={materials} />
         <HistoryPurchases/>
       </div>

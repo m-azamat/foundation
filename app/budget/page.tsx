@@ -28,14 +28,14 @@ export default function BudgetPage() {
         setAmount("");
         window.location.reload(); 
       }
-    } catch (error) {
-      console.error("Ошибка:", error);
+    } catch {
+      alert(type === "deposit" ? "Ошибка при пополнении" : "Ошибка при выводе")
     }
   };
 
   return (
     <div className="container mx-auto p-8 min-h-screen">
-      <h1 className="text-2xl font-bold mb-4">Управление бюджетом</h1>
+      <h1 className="text-2xl font-bold mt-16 mb-2">Управление бюджетом</h1>
       
       <div className="bg-white p-4 rounded-lg shadow-lg">
         <div className="mb-6">
@@ -45,7 +45,7 @@ export default function BudgetPage() {
           </div>
         </div>
 
-        <div className="flex gap-4 items-end">
+        <div className="flex flex-col sm:flex-row gap-4">
           <div className="w-64">
             <Input
               type="number"
@@ -55,11 +55,17 @@ export default function BudgetPage() {
             />
           </div>
           
-          <Button onClick={() => updateBudget("deposit")}>
+          <Button 
+            onClick={() => updateBudget("deposit")}
+            className="w-fit"
+          >
             Пополнить
           </Button>
           
-          <Button onClick={() => updateBudget("withdraw")}>
+          <Button 
+            onClick={() => updateBudget("withdraw")}
+            className="w-fit"  
+          >
             Вывод
           </Button>
         </div>

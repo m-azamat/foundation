@@ -19,7 +19,7 @@ export default function ProductSalesPage(){
 
   return (
     <div className="container">
-      <div className="flex flex-wrap gap-5 justify-center items-start my-8">
+      <div className="flex flex-wrap gap-5 justify-center items-start my-16">
         <ProductSales onUpdate={loadHistory} />
         <ProductionSalesHistory sales={sales}/>
       </div>

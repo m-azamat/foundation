@@ -8,13 +8,14 @@ import Button from "../components/Button";
 export default function LoginPage() {
   const [login, setLogin] = useState<string>("")
   const [password, setPassword] = useState<string>("")
-  const [error, setError] = useState<string>("")
+  const [load, setLoad] = useState(false)
+  const [error, setError] = useState("")
   const router = useRouter()
 
   const handleSubmit = async(e: React.FormEvent) => {
     e.preventDefault()
     setError("")
-
+    setLoad(true)
     try {
       const res = await fetch("/api/auth/", {
         method: "POST",
@@ -26,7 +27,6 @@ export default function LoginPage() {
       const data = await res.json()
 
       if(data.success) {
-        localStorage.setItem("user", JSON.stringify(data.user))
         router.refresh()
         router.push("/")
       } else {
@@ -34,18 +34,24 @@ export default function LoginPage() {
       } 
     } catch {
       setError("Ошибка подключению к серверу")
+    } finally {
+      setLoad(false)
     }
   }
 
   return (
     <div className="
       container min-h-screen flex flex-col justify-center items-center gap-4
+      absolute 
     ">
       <h1>Авторизация</h1>
       {error && (
         <div>
           {error}
         </div>
+      )}
+      {load && (
+        <p>Загрузка...</p>
       )}
       <form 
         onSubmit={handleSubmit}
